@@ -1,0 +1,20 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_i_303_7162)">
+<path d="M0 11C0 4.92487 4.92487 0 11 0H29C35.0751 0 40 4.92487 40 11V29C40 35.0751 35.0751 40 29 40H11C4.92487 40 0 35.0751 0 29V11Z" fill="#0E0F13"/>
+<path d="M14.9999 15.9375C16.093 15.9375 16.9791 15.0514 16.9791 13.9583C16.9791 12.8653 16.093 11.9792 14.9999 11.9792C13.9069 11.9792 13.0208 12.8653 13.0208 13.9583C13.0208 15.0514 13.9069 15.9375 14.9999 15.9375Z" fill="#F2F3F0"/>
+<path d="M16.6666 19.5833C16.6666 18.6629 15.9204 17.9167 14.9999 17.9167C14.0794 17.9167 13.3333 18.6629 13.3333 19.5833V25.625C13.3333 26.5455 14.0794 27.2917 14.9999 27.2917C15.9204 27.2917 16.6666 26.5455 16.6666 25.625V19.5833Z" fill="#F2F3F0"/>
+<path d="M19.5833 18.5417L23.0208 27.2917L27.0833 15" stroke-width="2.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F2F3F0"/>
+</g>
+<defs>
+<filter id="filter0_i_303_7162" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="1" operator="erode" in="SourceAlpha" result="effect1_innerShadow_303_7162"/>
+<feOffset/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_303_7162"/>
+</filter>
+</defs>
+</svg>
