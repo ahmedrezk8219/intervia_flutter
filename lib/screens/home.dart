@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../features/auth/presentation/controllers/auth_controller.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'shell.dart';
@@ -8,10 +10,12 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.onStart});
 
   @override
-  Widget build(BuildContext context) => ListView(
+  Widget build(BuildContext context) {
+    final name = context.watch<AuthController>().user?.fullName ?? 'there';
+    return ListView(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 140),
         children: [
-          TabHeader(left: Text('Good morning, Arlene.', style: AppText.heading(30, w: FontWeight.w500))),
+          TabHeader(left: Text('Good morning, $name.', style: AppText.heading(30, w: FontWeight.w500))),
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
@@ -48,6 +52,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       );
+  }
 }
 
 class _Stat extends StatelessWidget {

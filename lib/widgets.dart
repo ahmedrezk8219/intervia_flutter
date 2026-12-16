@@ -125,56 +125,86 @@ class PillField extends StatefulWidget {
   final String? hint;
   final bool password;
   final TextInputType? keyboard;
+  final TextEditingController? controller;
+  final bool enabled;
+  final FormFieldValidator<String>? validator;
   const PillField(
       {super.key,
       required this.icon,
       this.initial,
       this.hint,
       this.password = false,
-      this.keyboard});
+      this.keyboard,
+      this.controller,
+      this.enabled = true,
+      this.validator});
   @override
   State<PillField> createState() => _PillFieldState();
 }
 
 class _PillFieldState extends State<PillField> {
-  late final TextEditingController c =
+  late final TextEditingController _internalController =
       TextEditingController(text: widget.initial);
+  TextEditingController get c => widget.controller ?? _internalController;
   bool hidden = true;
   @override
-  Widget build(BuildContext context) => Container(
-        height: 56,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(40),
-          border: Border.all(color: AppColors.ink, width: 2),
-        ),
-        child: Row(children: [
-          Icon(widget.icon, size: 24, color: AppColors.ink),
-          const SizedBox(width: 14),
-          Expanded(
-            child: TextField(
-              controller: c,
-              obscureText: widget.password && hidden,
-              keyboardType: widget.keyboard,
-              style: AppText.body(17),
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                isDense: true,
-                hintText: widget.hint,
-                hintStyle: AppText.body(17, color: AppColors.grey),
+  void dispose() {
+    _internalController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FormField<String>(
+        initialValue: c.text,
+        validator: widget.validator,
+        builder: (field) => Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(40),
+              border: Border.all(
+                  color: field.hasError ? Colors.red : AppColors.ink, width: 2),
+            ),
+            child: Row(children: [
+              Icon(widget.icon, size: 24, color: AppColors.ink),
+              const SizedBox(width: 14),
+              Expanded(
+                child: TextField(
+                  controller: c,
+                  onChanged: field.didChange,
+                  obscureText: widget.password && hidden,
+                  keyboardType: widget.keyboard,
+                  enabled: widget.enabled,
+                  style: AppText.body(17),
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                    hintText: widget.hint,
+                    hintStyle: AppText.body(17, color: AppColors.grey),
+                  ),
+                ),
               ),
-            ),
+              if (widget.password)
+                GestureDetector(
+                  onTap: () => setState(() => hidden = !hidden),
+                  child: Icon(
+                      hidden
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: AppColors.ink),
+                ),
+            ]),
           ),
-          if (widget.password)
-            GestureDetector(
-              onTap: () => setState(() => hidden = !hidden),
-              child: Icon(
-                  hidden
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
-                  color: AppColors.ink),
-            ),
+          if (field.hasError)
+            Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12, top: 5),
+                  child: Text(field.errorText!,
+                      style: const TextStyle(color: Colors.red, fontSize: 12)),
+                )),
         ]),
       );
 }
@@ -194,22 +224,28 @@ class OrDivider extends StatelessWidget {
 class SocialButtons extends StatelessWidget {
   const SocialButtons({super.key});
   @override
-  Widget build(BuildContext context) => Column(children: [
-        PillButton(
-            label: 'Continue with Google',
-            iconWidget: const Text(
-              'G',
-              style: TextStyle(
-                  fontSize: 29,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0xFF2B2B2B)),
-              textAlign: TextAlign.center,
-            ),
-            onTap: () {}),
-        const SizedBox(height: 12),
-        PillButton(
-            label: 'Continue with Apple', icon: Icons.apple, onTap: () {}),
-      ]);
+  Widget build(BuildContext context) {
+    void comingSoon() => ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+          const SnackBar(content: Text('Social sign in is coming soon.')));
+    return Column(children: [
+      PillButton(
+          label: 'Continue with Google',
+          iconWidget: const Text(
+            'G',
+            style: TextStyle(
+                fontSize: 29,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF2B2B2B)),
+            textAlign: TextAlign.center,
+          ),
+          onTap: comingSoon),
+      const SizedBox(height: 12),
+      PillButton(
+          label: 'Continue with Apple', icon: Icons.apple, onTap: comingSoon),
+    ]);
+  }
 }
 
 class Mascot extends StatelessWidget {

@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../features/auth/presentation/controllers/auth_controller.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'shell.dart';
@@ -16,7 +18,9 @@ class _StartInterviewScreenState extends State<StartInterviewScreen> {
   static const options = [5, 10, 15, 20, 30];
 
   @override
-  Widget build(BuildContext context) => ListView(
+  Widget build(BuildContext context) {
+    final name = context.watch<AuthController>().user?.fullName ?? 'there';
+    return ListView(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 140),
         children: [
           TabHeader(
@@ -45,7 +49,7 @@ class _StartInterviewScreenState extends State<StartInterviewScreen> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Hi Arlene, welcome to interVia.',
+                      Text('Hi $name, welcome to interVia.',
                           style: AppText.heading(21, w: FontWeight.w400)),
                       const SizedBox(height: 8),
                       Text(
@@ -152,6 +156,7 @@ class _StartInterviewScreenState extends State<StartInterviewScreen> {
           ),
         ],
       );
+  }
 
   Widget _step(String n, String title, String sub) =>
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -505,7 +510,7 @@ class _InterviewScreenState extends State<InterviewScreen>
           },
         ),
       ),
-    );
+      );
   }
 }
 
